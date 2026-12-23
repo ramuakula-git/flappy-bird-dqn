@@ -1,56 +1,99 @@
-# 🐦 Flappy Bird AI with Deep Q-Network
 
-**A reinforcement learning agent, built in PyTorch, that taught itself to play Flappy Bird through trial and error.**
+# 🐦 Flappy Bird AI using Deep Q-Learning (DQN)
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![Gymnasium](https://img.shields.io/badge/Gymnasium-RL-black)
+An AI agent that learns to play Flappy Bird using Python, PyTorch, and Reinforcement Learning. The agent learns through trial and error without manually programmed gameplay strategies.
 
-## 🎮 Demo
+## About the Project
 
-![DQN agent playing Flappy Bird](demo.png)
+This project uses a Deep Q-Network (DQN) to teach an AI agent how to play Flappy Bird. It observes the game state, chooses between flapping and not flapping, and learns from the rewards it receives.
 
-## ✨ Highlights
+## Training Results
 
-- 📈 Best episode reward grew from **-7.5 to 105.1** during training
-- 🧠 DQN training loop written in PyTorch
-- 🔁 Experience replay and a target network for more stable learning
-- 🎯 Epsilon-greedy strategy to balance exploration and exploitation
-- ⚙️ Hyperparameters kept in a separate YAML file
-- 💾 Best model saved automatically
+- Initial best episode reward: **-7.5**
+- Final best episode reward: **105.1**
 
-## ⚙️ How It Works
+## Key Features
+
+- Deep Q-Network implemented using PyTorch.
+- Experience Replay for learning from past experiences.
+- Target Network for stable training.
+- Epsilon-Greedy strategy for action selection.
+- Automatic model saving.
+- Configurable hyperparameters using YAML.
+
+## Technologies Used
+
+- Python
+- PyTorch
+- Gymnasium
+- NumPy
+- YAML
+
+## Project Structure
 
 ```text
-Game State → Q-Network → Flap / No Flap → Reward
-                 ↑                          ↓
-              Training  ←  Replay Memory  ←─┘
+flappy-bird-dqn/
+│
+├── agent.py
+├── dqn.py
+├── experience_replay.py
+├── parameters.yaml
+├── Flappy-bird-gymnasium.py
+├── requirements.txt
+├── demo.png
+│
+└── run/
+    └── Saved models and training logs
 ```
 
-## 🚀 Quick Start
+## Installation and Usage
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ramuakula-git/flappy-bird-dqn.git
 cd flappy-bird-dqn
+```
+
+### 2. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-python agent.py flappybirdv0            # watch the trained agent
-python agent.py flappybirdv0 --train    # train (overwrites saved model)
 ```
 
-## 📂 Project Structure
+### 3. Watch the Trained Agent
 
-```text
-├── agent.py                 # Training and testing loop
-├── dqn.py                   # Neural network
-├── experience_replay.py     # Replay memory
-├── parameters.yaml          # Hyperparameters
-├── Flappy-bird-gymnasium.py # Manual play
-├── demo.png                 # Gameplay screenshot
-├── requirements.txt
-└── run/                     # Saved model and log
+```bash
+python agent.py flappybirdv0
 ```
 
-## 👨‍💻 Author
+### 4. Train the Agent
 
-**Ramu Akula** · B.Tech, AI & ML  
-[GitHub](https://github.com/ramuakula-git)
+```bash
+python agent.py flappybirdv0 --train
+```
+
+## What I Learned
+
+- Reinforcement Learning fundamentals.
+- Deep Q-Learning with PyTorch.
+- Experience Replay and Target Networks.
+- Exploration and Exploitation.
+- Training and evaluating AI models.
+
+## Project Status
+
+**Completed** – The agent has been implemented and trained to play Flappy Bird autonomously.
+
+## Author
+
+**Ramu Akula**
+
+B.Tech – Artificial Intelligence & Machine Learning
+
+- **GitHub:** [ramuakula-git](https://github.com/ramuakula-git)
+- **LinkedIn:** [Ramu Akula](https://www.linkedin.com/in/ramu-akula-5b8526350/)
+
+---
+
+*Built as a hands-on project to explore Deep Reinforcement Learning using Python and PyTorch.*
